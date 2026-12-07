@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.2.1 — 2026-12-08
+
+- `validate_skills.py`：新增「正文引用的 references/*.md、scripts/*.py 必须存在」检查——本次就是靠人工发现 third-party-helper-integration.md 悬空，现在会直接判失败。
+- CI 增加导出自测步骤：export.py 产出必须 >=9 个文件、不含 .git/ 与 .pyc。
+- 文档占位符通用化：本机用户目录示例改为 `%USERPROFILE%`、`$HOME`；骨架里的 `启动.bat` 改为 `<启动器>.bat`。
+
 ## 1.2.0 — 2026-12-08
 
 **通用性重写**（此前正文默认 Python/Windows 桌面栈，Electron、原生、移动、CLI 照抄会有一半规则落不了地）

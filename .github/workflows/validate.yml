@@ -15,3 +15,7 @@ jobs:
           python-version: "3.11"
       - name: Validate skills
         run: python scripts/validate_skills.py
+      - name: Export self-test (no .git / no .pyc in zip)
+        run: |
+          python scripts/export.py --out /tmp/exp
+          python -c "import zipfile,sys;z=zipfile.ZipFile('/tmp/exp/app-clone-parity-skill.zip');n=z.namelist();bad=[x for x in n if '/.git/' in x or x.endswith('.pyc')];print(len(n),'files');[print(' ',x) for x in n];sys.exit(1 if (bad or len(n)<9) else 0)"

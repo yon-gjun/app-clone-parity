@@ -2,7 +2,7 @@
 
 复刻任意应用（桌面 / Web / 移动 / CLI / 游戏）的避坑指南：**运行时一致性、功能覆盖差集、视觉对照、交付门槛**。
 
-当前版本 **1.2.0**。
+当前版本 **1.2.1**。
 
 遵循 [Agent Skills](https://agentskills.io) 的 `SKILL.md` 约定，可直接用于 Hermes、Claude Code 等支持该规范的 Agent。
 
@@ -75,7 +75,7 @@ python scripts/validate_skills.py
 python scripts/export.py --out ./export     # 顺带自测导出：包里不应出现 .git/
 ```
 
-检查：frontmatter 的 `name` 与仓库名一致、正文含 `## When to Use`、不含密钥特征与个人绝对路径；导出包只含 `SKILL.md`、`references/`、`scripts/` 与仓库说明文件。
+检查：frontmatter 的 `name` 与仓库名一致、正文含 `## When to Use`、不含密钥特征与个人绝对路径、正文引用的 references/ 与 scripts/ 文件真实存在；导出包只含 `SKILL.md`、`references/`、`scripts/` 与仓库说明文件。CI 会同时跑校验与导出自测。
 
 ## 脱敏
 

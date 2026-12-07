@@ -13,6 +13,7 @@ SECRET_PATTERNS = [
     r"-----BEGIN [A-Z ]*PRIVATE KEY-----",
     r"(?i)(api[_-]?key|token|password|secret)\s*[:=]\s*['\"][^'\"]{8,}['\"]",
 ]
+REF_RE = re.compile(r"(references/[A-Za-z0-9_./-]+\.md|scripts/[A-Za-z0-9_./-]+\.(?:py|sh))")
 PERSONAL_PATTERNS = [
     r"[A-Za-z]:\\Users\\[^\\\s]+",
     r"/home/[^/\s]+",
@@ -50,6 +51,9 @@ def check(path, expect_name=None):
     for pat in SECRET_PATTERNS:
         if re.search(pat, text):
             errors.append("疑似密钥：/%s/" % pat)
+    for rel in sorted(set(REF_RE.findall(text))):
+        if not os.path.isfile(os.path.join(ROOT, rel)):
+            errors.append("引用的文件不存在：%s" % rel)
     for pat in PERSONAL_PATTERNS:
         mint = re.search(pat, text)
         if mint:

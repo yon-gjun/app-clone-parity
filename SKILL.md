@@ -1,7 +1,7 @@
 ---
 name: app-clone-parity
 description: "Clone any app 1:1: desktop, web, mobile, CLI parity."
-version: 1.2.0
+version: 1.2.1
 author: Hermes Agent
 license: MIT
 metadata:
@@ -336,7 +336,7 @@ expr = r"""(async()=>{
 - **被启动脚本引用的文件必须一起进包**：先 `grep -R "%~dp0" *.bat`（ps1/sh 同理）列出每个引用目标，再用 `zipfile.namelist()` 逐条断言；「最小包」把 `tools/` 整个排除、而 bat 里写着 `tools\add_firewall.ps1`，用户在其他机器上一运行就报 `does not exist`。管理员/提权脚本还要自带 `netsh`/原生兜底，缺 ps1 也能落规则，别让交付物依赖一个可选目录。
 - **同一个页面有多种返回形状时，渲染器要全都认**：目录接口给 `items`，搜索接口给 `results`，前端只写 `items||list||data` → `ok:true, count>0` 但界面永远空白，看起来像“搜索坏了”。凡新增一个后端返回形状，就在消费端加键并在真实界面里渲染一次验证。
 - **本地 HTTP 服务的日志要留给真相**：SSE/长连接被浏览器关闭是常态，不处理就会在用户控制台刷满 `ConnectionAbortedError`/`BrokenPipe` Traceback，把真正的报错埋掉。在请求 handler 里捕获这三类异常并静默。
-- 验证：`zipfile` 解压到 `%TEMP%/pkgtest`，用项目 venv 跑 `make_server`，`curl /` 得 200 + `/invoke/doctor` 得 `ok:true`，再 grep 包内无 `C:\\Users\\<name>`/密钥。
+- 验证：`zipfile` 解压到 `%TEMP%/pkgtest`，用项目 venv 跑 `make_server`，`curl /` 得 200 + `/invoke/doctor` 得 `ok:true`；再 grep 包内无 `%USERPROFILE%`/`$HOME` 级路径与密钥。
 - 报数：两个包各给压缩后大小、文件数、md5；最小包通常 <200 KB（源码级），含二进制包按二进制大小算。
 
 ## 交付格式：一张报告，三档状态

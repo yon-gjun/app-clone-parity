@@ -11,7 +11,7 @@ import json, os, queue, shutil, subprocess, threading, time, urllib.request
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 REQUIRED = ["<pkg1>", "<pkg2>"]          # 本项目必需依赖：模块名 / 包名 / 外部二进制
-LAUNCHER = ["<LAUNCHER>"]                # Windows: ["cmd","/c","启动.bat"]；Linux/mac: ["./start.sh"]
+LAUNCHER = ["<LAUNCHER>"]                # Windows: ["cmd","/c","<启动器>.bat"]；Linux/mac: ["./start.sh"]
 HEALTH_CMD = "<HEALTH_CMD>"              # 如 "doctor" / "healthz"；无本地服务时置 None
 
 def call(port, cmd, args=None):
