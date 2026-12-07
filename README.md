@@ -62,6 +62,7 @@ SKILL.md                     触发条件、十条铁律、各栈方法、交付
 references/
   per-type-adapters.md       桌面/Electron/Web/Android/iOS/CLI/游戏 的适配配方
   tool-skeletons.md          运行时清单、命令提取、关窗、构建号握手、隔离数据骨架
+  third-party-helper-integration.md  对接随附 helper（本地 HTTP + sqlite + 系统代理）
 scripts/
   export.py                  导出四种 Agent 形态（只打包技能本体，不含 .git）
   validate_skills.py         命名/触发段/脱敏校验（CI 调用）
