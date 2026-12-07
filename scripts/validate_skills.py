@@ -57,11 +57,32 @@ def check(path, expect_name=None):
     return errors
 
 
+def repo_name():
+    """期望名优先取 git remote 的仓库名，其次目录名。
+
+    直接 clone 到任意目录（如 clone … verify_clone）时，目录名不等于仓库名，
+    不应该判失败——否则「换个目录跑校验」就成了假警报。
+    """
+    try:
+        import subprocess
+        out = subprocess.run(["git", "-C", ROOT, "remote", "get-url", "origin"],
+                             capture_output=True, text=True, timeout=10).stdout.strip()
+        if out:
+            base = out.rstrip("/").rsplit("/", 1)[-1].rsplit(":", 1)[-1]
+            if base.endswith(".git"):
+                base = base[:-4]
+            if base:
+                return base
+    except Exception:
+        pass
+    return os.path.basename(ROOT)
+
+
 def targets():
     out = []
     root_skill = os.path.join(ROOT, "SKILL.md")
     if os.path.isfile(root_skill):
-        out.append((root_skill, os.path.basename(ROOT)))
+        out.append((root_skill, repo_name()))
     skills_dir = os.path.join(ROOT, "skills")
     if os.path.isdir(skills_dir):
         for entry in sorted(os.listdir(skills_dir)):
