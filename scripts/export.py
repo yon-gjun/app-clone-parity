@@ -45,13 +45,26 @@ def main():
     name = meta.get("name", "app-clone-parity")
     desc = meta.get("description", "")
 
-    files = ["SKILL.md"]
-    for root, dirs, fs in os.walk(SKILL_DIR):
-        dirs[:] = [d for d in dirs if d != "__pycache__"]
-        for f in fs:
-            rel = os.path.relpath(os.path.join(root, f), SKILL_DIR)
-            if rel != "SKILL.md" and not rel.endswith(".pyc"):
-                files.append(rel)
+    # 只收「技能本体」，不要把 .git/、.github/、导出目录自己打进去
+    INCLUDE_FILES = ["SKILL.md", "README.md", "CHANGELOG.md", "LICENSE", "SECURITY.md"]
+    INCLUDE_DIRS = ["references", "scripts"]
+    INCLUDE_EXT = (".md", ".py", ".json", ".yaml", ".yml", ".txt", ".ps1", ".sh")
+
+    files = [f for f in INCLUDE_FILES if os.path.isfile(os.path.join(SKILL_DIR, f))]
+    for d in INCLUDE_DIRS:
+        base = os.path.join(SKILL_DIR, d)
+        if not os.path.isdir(base):
+            continue
+        for root, dirs, fs in os.walk(base):
+            dirs[:] = [x for x in dirs if x not in ("__pycache__", ".git")]
+            for f in fs:
+                if not f.endswith(INCLUDE_EXT) or f.endswith(".pyc"):
+                    continue
+                full = os.path.join(root, f)
+                if os.path.abspath(full).startswith(out + os.sep):
+                    continue
+                files.append(os.path.relpath(full, SKILL_DIR).replace(os.sep, "/"))
+    files.sort(key=lambda x: (x != "SKILL.md", x))
 
     # 1) 通用 zip
     zip_path = os.path.join(out, "%s-skill.zip" % name)
